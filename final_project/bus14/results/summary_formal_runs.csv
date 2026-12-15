@@ -1,0 +1,10 @@
+run,alg,variant,steps_M,test_survival_pct,test_scenarios_full,train_eval_last10_pct,paper_pct
+PPO_V_s0,PPO,V,80.0,96.7,9,60.9,74
+PPO_I_s0,PPO,I,13.04,88.3,8,90.1,99
+PPO_R_s0,PPO,R,20.58,96.7,9,96.8,97
+DQN_V_s0,DQN,V,5.0,5.2,0,7.0,7
+DQN_I_s0,DQN,I,4.21,96.4,9,52.7,86
+DQN_R_s0,DQN,R,5.0,69.5,4,56.6,74
+SAC_V_s0,SAC,V,10.0,9.9,0,5.1,17
+SAC_I_s0,SAC,I,6.36,19.5,0,42.6,56
+SAC_R_s0,SAC,R,10.0,12.5,0,8.9,16

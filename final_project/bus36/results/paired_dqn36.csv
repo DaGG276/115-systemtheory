@@ -1,0 +1,54 @@
+group,mode,A,B,seeds_A,seeds_B,mean_A,mean_B,diff_B_minus_A,ci95,better,worse,n,per_seed_diff
+component,pure,DQN vanilla,DQN double,0 1 2,0 1 2,0.2071,0.2019,-0.0052,0.0203,12,19,58,-0.043 +0.049 -0.021
+component,pure,DQN double,DQN dueling,0 1 2,0 1 2,0.2019,0.2106,0.0086,0.0225,15,13,58,+0.069 -0.088 +0.045
+component,pure,DQN dueling,DQN per,0 1 2,0 1 2,0.2106,0.2002,-0.0103,0.0334,13,16,58,-0.016 +0.040 -0.056
+component,pure,DQN vanilla,DQN per,0 1 2,0 1 2,0.2071,0.2002,-0.0069,0.0345,13,19,58,+0.010 +0.001 -0.032
+component,sim,DQN vanilla + sim,DQN double + sim,0 1 2,0 1 2,0.3756,0.3694,-0.0062,0.0373,15,11,58,-0.036 +0.012 +0.006
+component,sim,DQN double + sim,DQN dueling + sim,0 1 2,0 1 2,0.3694,0.3592,-0.0102,0.0355,10,12,58,-0.004 +0.007 -0.034
+component,sim,DQN dueling + sim,DQN per + sim,0 1 2,0 1 2,0.3592,0.3874,0.0282,0.0314,17,12,58,-0.002 +0.035 +0.052
+component,sim,DQN vanilla + sim,DQN per + sim,0 1 2,0 1 2,0.3756,0.3874,0.0118,0.0258,17,11,58,-0.042 +0.054 +0.024
+simulation,sim - pure,DQN vanilla,DQN vanilla + sim,0 1 2,0 1 2,0.2071,0.3756,0.1684,0.0596,38,0,58,+0.226 +0.133 +0.146
+simulation,sim - pure,DQN double,DQN double + sim,0 1 2,0 1 2,0.2019,0.3694,0.1675,0.0591,42,2,58,+0.233 +0.096 +0.173
+simulation,sim - pure,DQN dueling,DQN dueling + sim,0 1 2,0 1 2,0.2106,0.3592,0.1486,0.0463,41,0,58,+0.160 +0.191 +0.095
+simulation,sim - pure,DQN per,DQN per + sim,0 1 2,0 1 2,0.2002,0.3874,0.1872,0.0636,40,2,58,+0.173 +0.186 +0.203
+simulation,sim - pure,DQN (4 variants pooled),DQN (4 variants pooled) + sim,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.205,0.3729,0.1679,0.0506,44,0,58,+0.226 +0.133 +0.146 +0.233 +0.096 +0.173 +0.160 +0.191 +0.095 +0.173 +0.186 +0.203
+vs reference,pure,Reconnect,DQN vanilla,0,0 1 2,0.0998,0.2071,0.1074,0.0524,26,4,58,+0.087 +0.111 +0.125
+vs reference,pure,Reconnect,DQN double,0,0 1 2,0.0998,0.2019,0.1022,0.0481,24,4,58,+0.043 +0.159 +0.104
+vs reference,pure,Reconnect,DQN dueling,0,0 1 2,0.0998,0.2106,0.1108,0.0463,24,5,58,+0.113 +0.072 +0.148
+vs reference,pure,Reconnect,DQN per,0,0 1 2,0.0998,0.2002,0.1004,0.0467,25,2,58,+0.097 +0.112 +0.093
+vs reference,pure,Reconnect,DQN (4 variants pooled),0,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.0998,0.205,0.1052,0.0452,29,4,58,+0.087 +0.111 +0.125 +0.043 +0.159 +0.104 +0.113 +0.072 +0.148 +0.097 +0.112 +0.093
+vs reference,pure,"Greedy-208 (baselines.py, 0.95)",DQN vanilla,0,0 1 2,0.2016,0.2071,0.0055,0.0518,14,29,58,-0.015 +0.009 +0.023
+vs reference,pure,"Greedy-208 (baselines.py, 0.95)",DQN double,0,0 1 2,0.2016,0.2019,0.0003,0.047,13,30,58,-0.058 +0.058 +0.002
+vs reference,pure,"Greedy-208 (baselines.py, 0.95)",DQN dueling,0,0 1 2,0.2016,0.2106,0.0089,0.0468,13,29,58,+0.011 -0.030 +0.046
+vs reference,pure,"Greedy-208 (baselines.py, 0.95)",DQN per,0,0 1 2,0.2016,0.2002,-0.0014,0.0521,12,28,58,-0.005 +0.010 -0.009
+vs reference,pure,"Greedy-208 (baselines.py, 0.95)",DQN (4 variants pooled),0,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.2016,0.205,0.0033,0.0463,13,28,58,-0.015 +0.009 +0.023 -0.058 +0.058 +0.002 +0.011 -0.030 +0.046 -0.005 +0.010 -0.009
+vs reference,pure,"PPO macro, 0.85-trained, pure",DQN vanilla,0,0 1 2,0.1859,0.2071,0.0213,0.0516,19,10,58,+0.001 +0.025 +0.039
+vs reference,pure,"PPO macro, 0.85-trained, pure",DQN double,0,0 1 2,0.1859,0.2019,0.0161,0.0464,17,12,58,-0.043 +0.073 +0.018
+vs reference,pure,"PPO macro, 0.85-trained, pure",DQN dueling,0,0 1 2,0.1859,0.2106,0.0247,0.0411,18,9,58,+0.026 -0.015 +0.062
+vs reference,pure,"PPO macro, 0.85-trained, pure",DQN per,0,0 1 2,0.1859,0.2002,0.0143,0.0483,19,9,58,+0.011 +0.026 +0.006
+vs reference,pure,"PPO macro, 0.85-trained, pure",DQN (4 variants pooled),0,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.1859,0.205,0.0191,0.0437,23,10,58,+0.001 +0.025 +0.039 -0.043 +0.073 +0.018 +0.026 -0.015 +0.062 +0.011 +0.026 +0.006
+vs reference,pure,"PPO macro, 0.95-trained, pure (acts at 0.95)",DQN vanilla,0 1 2,0 1 2,0.1801,0.2071,0.0271,0.036,18,11,58,-0.041 +0.047 +0.075
+vs reference,pure,"PPO macro, 0.95-trained, pure (acts at 0.95)",DQN double,0 1 2,0 1 2,0.1801,0.2019,0.0219,0.0237,15,12,58,-0.084 +0.096 +0.054
+vs reference,pure,"PPO macro, 0.95-trained, pure (acts at 0.95)",DQN dueling,0 1 2,0 1 2,0.1801,0.2106,0.0305,0.0303,18,11,58,-0.015 +0.008 +0.099
+vs reference,pure,"PPO macro, 0.95-trained, pure (acts at 0.95)",DQN per,0 1 2,0 1 2,0.1801,0.2002,0.0201,0.0377,16,10,58,-0.031 +0.048 +0.043
+vs reference,pure,"PPO macro, 0.95-trained, pure (acts at 0.95)",DQN (4 variants pooled),0 1 2,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.1801,0.205,0.0249,0.0273,20,12,58,
+vs reference,sim,"Greedy-208, same control flow (0.85)",DQN vanilla + sim,0,0 1 2,0.3351,0.3756,0.0405,0.0543,13,13,58,+0.077 +0.008 +0.036
+vs reference,sim,"Greedy-208, same control flow (0.85)",DQN double + sim,0,0 1 2,0.3351,0.3694,0.0343,0.0475,14,13,58,+0.041 +0.020 +0.042
+vs reference,sim,"Greedy-208, same control flow (0.85)",DQN dueling + sim,0,0 1 2,0.3351,0.3592,0.0241,0.0405,17,11,58,+0.037 +0.028 +0.008
+vs reference,sim,"Greedy-208, same control flow (0.85)",DQN per + sim,0,0 1 2,0.3351,0.3874,0.0523,0.0478,18,9,58,+0.035 +0.062 +0.060
+vs reference,sim,"Greedy-208, same control flow (0.85)",DQN (4 variants pooled) + sim,0,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.3351,0.3729,0.0378,0.0432,18,15,58,+0.077 +0.008 +0.036 +0.041 +0.020 +0.042 +0.037 +0.028 +0.008 +0.035 +0.062 +0.060
+vs reference,sim,MILP (0.85),DQN vanilla + sim,0,0 1 2,0.2946,0.3756,0.081,0.074,21,12,58,+0.118 +0.049 +0.076
+vs reference,sim,MILP (0.85),DQN double + sim,0,0 1 2,0.2946,0.3694,0.0748,0.071,25,12,58,+0.081 +0.061 +0.082
+vs reference,sim,MILP (0.85),DQN dueling + sim,0,0 1 2,0.2946,0.3592,0.0646,0.0711,24,11,58,+0.078 +0.068 +0.048
+vs reference,sim,MILP (0.85),DQN per + sim,0,0 1 2,0.2946,0.3874,0.0928,0.0655,24,7,58,+0.075 +0.103 +0.100
+vs reference,sim,MILP (0.85),DQN (4 variants pooled) + sim,0,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.2946,0.3729,0.0783,0.0675,25,13,58,+0.118 +0.049 +0.076 +0.081 +0.061 +0.082 +0.078 +0.068 +0.048 +0.075 +0.103 +0.100
+vs reference,sim,"PPO macro, 0.85-trained + sim",DQN vanilla + sim,0,0 1 2,0.3827,0.3756,-0.0071,0.0373,10,12,58,+0.030 -0.039 -0.012
+vs reference,sim,"PPO macro, 0.85-trained + sim",DQN double + sim,0,0 1 2,0.3827,0.3694,-0.0133,0.0353,11,13,58,-0.007 -0.027 -0.006
+vs reference,sim,"PPO macro, 0.85-trained + sim",DQN dueling + sim,0,0 1 2,0.3827,0.3592,-0.0235,0.0445,12,13,58,-0.010 -0.020 -0.040
+vs reference,sim,"PPO macro, 0.85-trained + sim",DQN per + sim,0,0 1 2,0.3827,0.3874,0.0047,0.0387,12,14,58,-0.013 +0.015 +0.012
+vs reference,sim,"PPO macro, 0.85-trained + sim",DQN (4 variants pooled) + sim,0,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.3827,0.3729,-0.0098,0.0334,14,17,58,+0.030 -0.039 -0.012 -0.007 -0.027 -0.006 -0.010 -0.020 -0.040 -0.013 +0.015 +0.012
+vs reference,sim,"PPO macro, 0.95-trained + sim (0.85)",DQN vanilla + sim,0 1 2,0 1 2,0.4158,0.3756,-0.0402,0.0279,6,17,58,+0.010 -0.069 -0.062
+vs reference,sim,"PPO macro, 0.95-trained + sim (0.85)",DQN double + sim,0 1 2,0 1 2,0.4158,0.3694,-0.0464,0.0363,5,18,58,-0.026 -0.057 -0.056
+vs reference,sim,"PPO macro, 0.95-trained + sim (0.85)",DQN dueling + sim,0 1 2,0 1 2,0.4158,0.3592,-0.0566,0.0372,9,20,58,-0.030 -0.050 -0.090
+vs reference,sim,"PPO macro, 0.95-trained + sim (0.85)",DQN per + sim,0 1 2,0 1 2,0.4158,0.3874,-0.0284,0.0205,9,19,58,-0.033 -0.015 -0.038
+vs reference,sim,"PPO macro, 0.95-trained + sim (0.85)",DQN (4 variants pooled) + sim,0 1 2,vanilla0 vanilla1 vanilla2 double0 double1 double2 dueling0 dueling1 dueling2 per0 per1 per2,0.4158,0.3729,-0.0429,0.0237,7,19,58,

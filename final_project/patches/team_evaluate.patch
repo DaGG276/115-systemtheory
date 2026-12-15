@@ -1,0 +1,73 @@
+diff --git a/final/scripts/evaluate.py b/final/scripts/evaluate.py
+index 306edd1..f8c2848 100644
+--- a/final/scripts/evaluate.py
++++ b/final/scripts/evaluate.py
+@@ -44,6 +44,7 @@ import torch as th  # noqa: E402
+ from gymnasium.wrappers.normalize import RunningMeanStd  # noqa: E402
+ 
+ from alg.ppo.agent import Agent  # noqa: E402
++from alg.dqn.agent import QNetwork  # noqa: E402  [Kuan project] DQN checkpoints (direction A)
+ from baselines import make_env  # noqa: E402
+ from env.utils import auxiliary_make_env, load_config  # noqa: E402
+ 
+@@ -73,8 +74,14 @@ class Policy:
+         self.env = make_env(load_config(self.args.env_config_path)["environments"][self.args.env_id]["grid2op_id"])
+         self.actions = [self.env.action_space.from_vect(a.to_vect()) for a in act_space.converter.all_actions]
+         spaces = SimpleNamespace(single_observation_space=self.obs_space, single_action_space=act_space)
+-        self.agent = Agent(spaces, self.args, continuous_actions=False)
+-        self.agent.actor.load_state_dict(ckpt["actor"])
++        # [Kuan project] DQN checkpoints: one score per action = Q-value (baseline.md §3.4); PPO as before
++        self.alg = str(getattr(self.args, "alg", "PPO")).upper()
++        if self.alg == "DQN":
++            self.agent = QNetwork(spaces, self.args)
++            self.agent.load_state_dict(ckpt["qnet"])
++        else:
++            self.agent = Agent(spaces, self.args, continuous_actions=False)
++            self.agent.actor.load_state_dict(ckpt["actor"])
+         self.agent.eval()
+         self.rms = RunningMeanStd(shape=self.obs_space.shape)
+         self.frozen = bool(ckpt.get("obs_rms"))
+@@ -88,7 +95,8 @@ class Policy:
+             self.rms.update(x[None])
+         x = (x - self.rms.mean) / np.sqrt(self.rms.var + NORM_EPS)
+         with th.no_grad():
+-            logits = self.agent.actor(th.as_tensor(x, dtype=th.float32)).numpy()
++            net = self.agent if self.alg == "DQN" else self.agent.actor  # [Kuan project] Q-values or logits
++            logits = net(th.as_tensor(x, dtype=th.float32)).numpy()
+         ranked = np.argsort(-logits)
+         if self.topk == 0:
+             return self.actions[ranked[0]], 0
+@@ -108,7 +116,9 @@ class Policy:
+ 
+ def merge_rms(rms, stats):
+     """Pool the (mean, var, count) of several NormalizeObservation wrappers into rms."""
+-    counts = np.array([c for _, _, c in stats], dtype=np.float64)
++    # [Kuan project] our RL2Grid stores each env's statistics as a dict {"mean", "var", "count"}
++    stats = [(s["mean"], s["var"], s["count"]) if isinstance(s, dict) else s for s in stats]
++    counts =np.array([c for _, _, c in stats], dtype=np.float64)
+     means = np.stack([m for m, _, _ in stats])
+     variances = np.stack([v for _, v, _ in stats])
+     w = (counts / counts.sum())[:, None]
+@@ -211,7 +221,7 @@ def main():
+ 
+     surv = np.array([r["survival"] for r in results])
+     summary = {
+-        "agent": "ppo",
++        "agent": policy.alg.lower(),  # [Kuan project] was "ppo"
+         "ckpt": os.path.basename(args.ckpt),
+         "global_step": policy.global_step,
+         "heuristic": policy.args.heuristic_type,
+@@ -234,7 +244,12 @@ def main():
+     print(json.dumps(summary, indent=1))
+     suffix = (f"_top{args.topk}" if args.topk else "") + (f"_stop{args.stop_rho:g}" if args.stop_rho else "") \
+         + (f"_thr{args.rho_threshold:g}" if args.rho_threshold else "")
+-    out = args.out or f"../results/ppo_{os.path.basename(args.ckpt).removesuffix('.tar')}{suffix}_{args.subset}.json"
++    # [Kuan project] alg prefix; our snapshots are <run>/step_*.tar, so keep the run folder in the name
++    ck = os.path.abspath(args.ckpt)
++    ck_name = os.path.basename(ck).removesuffix('.tar')
++    if ck_name.startswith("step_"):
++        ck_name = f"{os.path.basename(os.path.dirname(ck))}_{ck_name}"
++    out = args.out or f"../results/{policy.alg.lower()}_{ck_name}{suffix}_{args.subset}.json"
+     os.makedirs(os.path.dirname(out), exist_ok=True)
+     json.dump({"summary": summary, "per_chronic": results}, open(out, "w"), indent=1)
+     print("saved", out)
