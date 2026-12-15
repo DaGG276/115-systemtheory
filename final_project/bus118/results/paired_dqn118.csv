@@ -1,0 +1,7 @@
+A,B,n,diff,ci95,better,worse
+Reconnect,DQN,167,0.056,0.0306,60,13
+Do-Nothing,DQN,167,0.0792,0.0348,70,16
+Greedy-50,DQN,167,-0.03,0.023,10,45
+DQN,DQN + sim,167,0.0307,0.0185,36,14
+Greedy-50,DQN + sim,167,0.0007,0.0206,10,25
+Reconnect,Greedy-50,167,0.086,0.0259,82,3

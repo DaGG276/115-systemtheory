@@ -1,0 +1,2 @@
+variant,seed,run,final_step,ended_by,train_eval_last10,test_survival,test_ci95,test_full,test_mean_actions,topk_survival,topk_ci95,topk_full,topk_sim_per_step,curve_best_step,curve_best_survival
+double,0,DQN_bus118-MOB-v0_T_0_0_H___double_1797220241_4652,4999990,total steps,0.3279,0.312,0.0504,0.1317,21.6,0.3428,0.0535,0.1737,4.59,4999990,0.312

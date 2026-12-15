@@ -1,0 +1,135 @@
+{
+ "summary": {
+  "agent": "dqn",
+  "ckpt": "step_004214790.tar",
+  "global_step": 4214790,
+  "heuristic": "idle",
+  "obs_norm": "checkpoint",
+  "topk": 0,
+  "stop_rho": 0.0,
+  "rho_threshold": 0.95,
+  "env": "l2rpn_case14_sandbox",
+  "subset": "test",
+  "n_chronics": 10,
+  "mean_survival": 0.9305803571428571,
+  "ci95": 0.09069441670565626,
+  "full_completion_rate": 0.8,
+  "mean_overload_steps": 147.8,
+  "mean_actions": 271.8,
+  "mean_decisions": 275.0,
+  "mean_simulate_per_step": 0.0,
+  "wall_seconds": 6.7
+ },
+ "per_chronic": [
+  {
+   "chronic": "0000",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 238,
+   "n_actions": 235,
+   "n_overload_steps": 132,
+   "n_simulate": 0,
+   "seconds": 3.28
+  },
+  {
+   "chronic": "0001",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 219,
+   "n_actions": 214,
+   "n_overload_steps": 106,
+   "n_simulate": 0,
+   "seconds": 3.3
+  },
+  {
+   "chronic": "0002",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 260,
+   "n_actions": 255,
+   "n_overload_steps": 64,
+   "n_simulate": 0,
+   "seconds": 4.53
+  },
+  {
+   "chronic": "0003",
+   "steps": 5412,
+   "max_steps": 8064,
+   "survival": 0.6711309523809523,
+   "n_decisions": 430,
+   "n_actions": 425,
+   "n_overload_steps": 230,
+   "n_simulate": 0,
+   "seconds": 2.27
+  },
+  {
+   "chronic": "0004",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 24,
+   "n_actions": 24,
+   "n_overload_steps": 20,
+   "n_simulate": 0,
+   "seconds": 3.21
+  },
+  {
+   "chronic": "0005",
+   "steps": 5126,
+   "max_steps": 8064,
+   "survival": 0.6356646825396826,
+   "n_decisions": 270,
+   "n_actions": 270,
+   "n_overload_steps": 70,
+   "n_simulate": 0,
+   "seconds": 2.1
+  },
+  {
+   "chronic": "0006",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 180,
+   "n_actions": 180,
+   "n_overload_steps": 131,
+   "n_simulate": 0,
+   "seconds": 4.93
+  },
+  {
+   "chronic": "0007",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 191,
+   "n_actions": 185,
+   "n_overload_steps": 108,
+   "n_simulate": 0,
+   "seconds": 4.97
+  },
+  {
+   "chronic": "0008",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 574,
+   "n_actions": 568,
+   "n_overload_steps": 397,
+   "n_simulate": 0,
+   "seconds": 5.01
+  },
+  {
+   "chronic": "0009",
+   "steps": 8063,
+   "max_steps": 8064,
+   "survival": 0.9998759920634921,
+   "n_decisions": 364,
+   "n_actions": 362,
+   "n_overload_steps": 220,
+   "n_simulate": 0,
+   "seconds": 3.89
+  }
+ ]
+}
